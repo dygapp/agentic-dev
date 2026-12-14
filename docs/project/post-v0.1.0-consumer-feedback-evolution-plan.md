@@ -194,4 +194,4 @@ Provider 文档层的结果由 [GitHub Actions 自动化验证 Guide](../guides/
 
 演进事项 6 的设计知识责任与关键取舍由当前 Git 版本化的 Architecture / Skills / Guide 承担，相关过程证据在 Issue #189 / PR #190；具体集成、发布身份仍以实际 Git / GitHub 为准。**本项的 Provider 契约验证不等于真实 Consumer adoption 或 Runtime PASS**。多轮 Docker 构建的磁盘占用与回收、不同宿主的运行差异，以及任何发布环境用途同样不属于已验证的 Provider 成果；后续新的稳定跨 Consumer 缺口仍须另行确认 owner、边界和验收。
 
-事项 7 的 Provider 范围已收口，正式发布事实以实际 Git tag 为准。Lotus PKI 项目仓 `AGENTS.md` 已声明采用 v0.4.0；真实应用观察继续由 Consumer 负责。事项 8（Issue #203）已形成实施候选，发行目标为 `agentic-dev-v0.4.1`；下一责任为在单独 Fresh Context 执行独立复核，必要时按发现有界整改及补核，通过后按授权推进集成与发行验证。在集成和实际标签绑定前保持候选状态。Issue #202 的其他设计收敛反馈不纳入本事项。
+事项 7 的 Provider 范围已收口，正式发布事实以实际 Git tag 为准。Lotus PKI 项目仓 `AGENTS.md` 已声明采用 v0.4.0；真实应用观察继续由 Consumer 负责。事项 8（Issue #203）已通过独立复核及有界标准安装升级验证，发行目标为 `agentic-dev-v0.4.1`；最终集成、CI 和实际标签绑定仍须从 Git / GitHub 核验，满足后本事项 Provider 范围收口。发布前保持候选状态。Issue #202 的其他设计收敛反馈不纳入本事项。
