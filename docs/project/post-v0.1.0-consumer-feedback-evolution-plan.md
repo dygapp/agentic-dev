@@ -149,7 +149,15 @@ Provider 文档层的结果由 [GitHub Actions 自动化验证 Guide](../guides/
 
 **来源**：Issue #191；存量项目知识治理、同级知识细化失衡、公共能力抽象与 T23 型收敛问题，以及需求阶段主动识别/人工确认公共能力的补充反馈。
 
-**Provider 收口**：Issue #191 / PR #201 已完成范围 A/B 与 7-C 独立复核及集成，正式分发身份为 `agentic-dev-v0.4.0` exact tag。长期有效语义进入 Skill / Architecture / Guide；[本轮历史计划](knowledge-health-and-architecture-evolution-plan.md) 退出活动职责。7-D Lotus PKI 升级和真实应用反馈另行授权，不把安装或 Provider PASS 外推为 Consumer adoption PASS。
+**Provider 收口**：Issue #191 / PR #201 已完成范围 A/B 与 7-C 独立复核及集成，正式分发身份为 `agentic-dev-v0.4.0` exact tag。长期有效语义进入 Skill / Architecture / Guide；[本轮历史计划](knowledge-health-and-architecture-evolution-plan.md) 退出活动职责。7-D Lotus PKI 升级和真实应用反馈另行授权，不把安装或 Provider PASS 外推为真实应用验证 PASS。
+
+### 演进事项 8 — 增量构建、环境复用与最小必要验证
+
+**来源**：Issue #203；Lotus PKI 在 Core 0.2.1 与 CA 消费演进中的重复构建、环境准备、依赖缓存复制、初始化和组合验证反馈。Consumer 项目仓本地提交 `6c9368e` 已形成构建环境治理及测试策略；这些具体政策仍由 Consumer 持有。基线为 `6f89379a44137c64112236c56c6dc5b9f6c140cb`（v0.4.0）。
+
+**实施范围**：在 `slice-work`、`execute-unit`、`converge` 中分别补齐影响边界与验证安排、增量执行与有效复用、剩余组合验证；在 Docker Guide 解释资源生命周期与耗时比较，并同步局部直接变更的按需导航。现有最小充分验证与证据复用原则保持有效。仅修改 Guide 无法覆盖不读取 Provider 文档的普通 Skill 执行，因此将通用责任补入现有 Skill；具体资源和实现仍由 Consumer 自主选择。仅修改真实语义 owner，不新增 Skill、任务分级、强制阶段、通用缓存协议或编排器。无需外部研究；当前契约与 Consumer-local 政策足以判断通用指导缺口。
+
+**验收与推进**：先固定上述范围，再实施；核对局部变更不触发无关全量工作、接口或质量契约变化及不明影响触发必要回归、缓存及配置失效不被误复用、测试状态隔离与真实初始化/迁移/发行义务保持、Unit 自身完成义务不被推迟、必要组合验证可集中且不漏验。执行现有 deterministic repository contracts 与聚焦契约检查，固定候选后按现行治理进行 Fresh / Independent Review，再决定集成。未取得原始耗时测量，不把文本契约检查外推为实际效率收益或 Consumer adoption PASS。
 
 ## 5. 默认顺序
 
@@ -161,6 +169,7 @@ Provider 文档层的结果由 [GitHub Actions 自动化验证 Guide](../guides/
 → 演进事项 5 — Git Commit 生命周期与集成历史收敛
 → 演进事项 6 — 长期设计知识的权威固化与收敛
 → 演进事项 7 — 长期知识健康治理与公共能力架构演进
+→ 演进事项 8 — 增量构建、环境复用与最小必要验证
 ```
 
 顺序只表达当前规划：
@@ -173,6 +182,8 @@ Provider 文档层的结果由 [GitHub Actions 自动化验证 Guide](../guides/
 - 设计详情权威固化的真实 Consumer 反馈再启动事项 6；不从事项 5 的 Git 生命周期反推设计知识的 owner。
 - 事项 7 来自独立的真实 Consumer 维护和开发反馈，在事项 6 已形成的长期设计知识生命周期上补齐主动健康评审、知识细化与公共能力持续演进；不把它变成普通任务的强制流程。
 
+事项 8 基于新的工程执行反馈，补齐事项 4 的资源复用导航与普通 Skill 执行之间的缺口，不重新打开事项 7 的 Provider 范围。
+
 每个事项收口后都可以基于新 Evidence 调整、拆分或删除后续事项。
 
 ## 6. 当前停止点
@@ -181,4 +192,4 @@ Provider 文档层的结果由 [GitHub Actions 自动化验证 Guide](../guides/
 
 演进事项 6 的设计知识责任与关键取舍由当前 Git 版本化的 Architecture / Skills / Guide 承担，相关过程证据在 Issue #189 / PR #190；具体集成、发布身份仍以实际 Git / GitHub 为准。**本项的 Provider 契约验证不等于真实 Consumer adoption 或 Runtime PASS**。多轮 Docker 构建的磁盘占用与回收、不同宿主的运行差异，以及任何发布环境用途同样不属于已验证的 Provider 成果；后续新的稳定跨 Consumer 缺口仍须另行确认 owner、边界和验收。
 
-事项 7 的 Provider 范围已收口，正式发布事实以实际 Git tag 为准。后续单独推进 7-D Lotus PKI 升级与应用观察；没有新的 Provider 能力缺口证据时，不预开下一轮方案。
+事项 7 的 Provider 范围已收口，正式发布事实以实际 Git tag 为准。Lotus PKI 项目仓 `AGENTS.md` 已声明采用 v0.4.0；真实应用观察继续由 Consumer 负责。基于新反馈启动事项 8（Issue #203），按上述范围实施并完成聚焦验证及独立复核；在集成前保持候选状态。Issue #202 的其他设计收敛反馈不纳入本事项。

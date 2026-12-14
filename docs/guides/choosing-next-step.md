@@ -119,7 +119,7 @@ clarify-intent
 → converge
 ```
 
-这不是强制固定流程。当前 Authority 已能确定目标与验收的局部可逆变更，可以直接实施并按范围验证；若发现语义、风险或依赖扩大，再重新判断应返回哪个 owner 或是否需要 Unit。每个 Skill 自己定义 Trigger 和 Exit。
+这不是强制固定流程。当前 Authority 已能确定目标与验收的局部可逆变更，可以直接实施并按范围验证；若发现语义、风险或依赖扩大，再重新判断应返回哪个 owner 或是否需要 Unit。每个 Skill 自己定义 Trigger 和 Exit。局部直接变更同样依据实际影响选择增量构建、有效资源复用及定向验证，不为了复用而创建 Unit；必要的广范围验收按项目约定收口。使用本地 Docker 时，可按需参考[本地 Docker 自动化验证](docker-automated-verification.md)。
 
 ## 5. 输出“下一步建议”时至少说明
 
