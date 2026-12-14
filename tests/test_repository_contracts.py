@@ -281,6 +281,40 @@ class RepositoryContractsTests(unittest.TestCase):
         self.assertIn("设计与代码漂移", review)
         self.assertNotIn("必须跨多个 Execution Unit 需要稳定的 HOW", (ROOT / "docs/guides/feature-development.md").read_text(encoding="utf-8"))
 
+    def test_incremental_execution_preserves_verification_obligations(self):
+        # Static contract anchors, not a behavioral or timing benchmark.
+        slicing = (SKILLS / "slice-work/SKILL.md").read_text(encoding="utf-8")
+        execute = (SKILLS / "execute-unit/SKILL.md").read_text(encoding="utf-8")
+        converge = (SKILLS / "converge/SKILL.md").read_text(encoding="utf-8")
+        docker = (ROOT / "docs/guides/docker-automated-verification.md").read_text(encoding="utf-8")
+        navigation = (ROOT / "docs/guides/choosing-next-step.md").read_text(encoding="utf-8")
+
+        for token in (
+            "能证明下游不受影响时停止传播",
+            "不推迟当前 Unit 自身 Completion Conditions 所需的验证",
+            "不为每个 Unit 设置例行全量构建、测试、打包或环境重建",
+        ):
+            self.assertIn(token, slicing)
+        for token in (
+            "默认增量构建和定向测试",
+            "无法确认有效的产物不得直接复用",
+            "工具链、基础设施、测试数据基线和单次测试状态",
+            "构建或环境复用不是验证证据复用",
+            "Fresh Database → Full Migration Chain → Application Startup",
+        ):
+            self.assertIn(token, execute)
+        for token in (
+            "局部变更不默认全面构建或测试",
+            "全面构建不等于干净构建",
+            "祖先 Run 描述成当前 Run",
+            "独立契约验证不替代 Consumer 要求的最终系统集成与验收",
+            "不得由缓存命中或复用环境替代",
+        ):
+            self.assertIn(token, converge)
+        self.assertIn("单次测试的可写状态", docker)
+        self.assertIn("环境和数据准备、构建、测试及任务总耗时", docker)
+        self.assertIn("不为了复用而创建 Unit", navigation)
+
     def test_webcodex_codex_cli_boundary_is_durable(self):
         agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
         self.assertIn("WebCodex Runner **不得直接或间接启动 `codex-cli`**", agents)

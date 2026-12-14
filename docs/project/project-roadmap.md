@@ -8,7 +8,7 @@ status: active
 
 ## 当前基线
 
-`agentic-dev` 当前稳定 baseline 是 `agentic-dev-v0.4.0` 对应的极简 Provider 产品模型；`agentic-dev-v0.3.0` 继续保留为上一稳定版本：
+`agentic-dev-v0.4.1` 为本轮发行目标；正式稳定 baseline 以实际远端 immutable tag 绑定为准，绑定前仍为 `agentic-dev-v0.4.0`。极简 Provider 产品模型保持不变：
 
 - `skills/**` 是唯一正式 Consumer-facing runtime product；
 - `docs/guides/**` 只为人和 AI 提供按需 Bootstrap、方法理解与下一步导航；
@@ -17,7 +17,7 @@ status: active
 - Provider 自身只保留少量直接 governance，普通修改使用与声明匹配的最小 deterministic validation 与必要 Review，不恢复批量模型 grader、custom Release Builder 或多级 Gate；
 - 历史复杂机制解决过的 bounded context、Consumer ownership、Evidence integrity、Fresh Context、human escalation 等长期语义已经进入 Skills、Guides、Provider governance 或 Consumer-local Authority。
 
-当前允许的完成声明是：**Provider 极简切换保持完成，`agentic-dev-v0.4.0` 以实际远端 immutable tag 为准可供采用；本版本在 `v0.3.0` 基础上补齐长期知识健康治理与公共能力架构演进契约**。这不表示任意真实 Consumer 已自动完成升级或业务回归，也不授予后续版本的 merge、release 或 deploy 权限。
+当前允许的完成声明是：**Provider 极简切换保持完成；`agentic-dev-v0.4.1` 在 v0.4.0 基础上补齐增量构建、环境复用与最小必要验证契约，须以实际远端 immutable tag 绑定为准方可作为正式版本采用**。这不表示任意真实 Consumer 已自动完成升级或业务回归，也不授予后续版本的 merge、release 或 deploy 权限。
 
 稳定演进里程碑与历史原因由 `docs/project/project-evolution.md` 持有；精确 branch / Issue / PR / Actions / commit 状态始终从 GitHub 与当前 checkout 重新读取。
 
@@ -75,6 +75,12 @@ Issue #191 / PR #201 集成提交为 `d881bea9471fa8d0b7c389780472f42ab24e7472`�
 
 知识健康治理采用按需 [Guide](../guides/document-governance.md)、Consumer-local 维护约定与现有 Skills；公共能力架构演进进入现有 canonical Skills 与 [Skill Architecture](../architecture/skill-architecture.md)。相对 v0.3.0，9 个既有 Skill 内容变化，inventory 保持 15；不新增独立治理 Skill、强制阶段或运行时。发布前标准安装升级 smoke 验证了旧 exact tag 到本地精确候选的 15/15 Skills、lock 与五类 Consumer 自有资产保全。行为证据仅覆盖代表性决策、责任路由与计划，不证明原生 Skill 发现、长期收益或真实 Consumer adoption。正式分发身份由远端 `agentic-dev-v0.4.0` immutable tag 与实际绑定 commit 决定。
 
+### v0.4.1 — 增量构建、环境复用与最小必要验证
+
+Issue #203 的长期语义进入三个既有 canonical Skills 与按需 Guide；保留项目本地约束、真实验证义务和局部直接执行路径，不新增 Skill、分级或强制流程。
+
+独立复核对象 `866faea7e8b6d2f8f5ebc57a3431b4ab469ea541`：Blocking=0、Medium=0、Low=0；17/17 deterministic repository contracts PASS。标准 `skills@1.7.0` 隔离升级 smoke 从远端 v0.4.0 exact tag 到该候选，15 项 Skill 与 lock 清单一致，只有 `slice-work`、`execute-unit`、`converge` 内容变化，Consumer-owned AGENTS、设计、政策、代码及本地 Skill 哈希不变。该证据不证明实际 Consumer 提速、原生 Skill 发现或真实 adoption。 最终集成提交、CI 与正式 tag 绑定从 GitHub 重新核验；发行未绑定前不得声称已发布。
+
 ## 已完成阶段与当前收敛
 
 Gate P1 — 标准 Skills Distribution 可行性验证已在 exact SHA `f5b1d90e8d3e642045f5ae57b6afb207f6cdbae3` 完成 Fresh Independent Review（`Blocking=0`、`Medium=0`）。Evidence：
@@ -128,7 +134,8 @@ S3 — Minimal Validation / Final Fresh Independent Review 已在 exact candidat
 4. **自动化验证路径与本地 Docker 资源生命周期**：以 Issue #180 为反馈起点，形成 [GitHub Actions 自动化验证](../guides/github-actions-automated-verification.md)与可独立用于非 GitHub 仓库的[本地 Docker 自动化验证](../guides/docker-automated-verification.md)两条按需向导；未新增通用 Docker Skill 或 Provider 编排器，真实 Consumer 的多轮构建、缓存与磁盘回收效果尚未验证；
 5. **Git Commit 生命周期与集成历史收敛**：Issue #188 已完成；实现 candidate `e21f207ebdcfa7bccccbf02079e28eff1f986db4` 通过 14 / 14 contracts 与 Fresh / Independent Review，覆盖单仓、嵌套独立仓和 submodule，并作为 `agentic-dev-v0.2.1` 的唯一 runtime semantic delta 发布。
 6. **长期设计知识的形成、归属与收敛**：源于 Issue #189 的 Consumer 反馈，采用现有 canonical Skills 与开放 Consumer-owned Current Authority，解决单 EU 长期设计形成、合法 owner 回流及 Design / Code / Contract / Tests 一致性；长期决定与必要取舍理由保存在 Git 版本化 Architecture / Skills，未新增 Design Skill、Registry 或独立 ADR。本项通过 `agentic-dev-v0.3.0` 分发 Provider 契约，不表示真实 Consumer adoption PASS。
-7. **长期知识健康治理与公共能力架构演进**：Issue #191 / PR #201 的 Provider 契约已集成，版本分发以 `agentic-dev-v0.4.0` exact tag 为准。A/B 有界验证与独立复核完成，保持 15 个 Skill；下一责任为经单独授权的 7-D Lotus PKI 升级与实际应用观察，不将其作为 Provider 发布前置。
+7. **长期知识健康治理与公共能力架构演进**：Issue #191 / PR #201 的 Provider 契约已集成，版本分发以 `agentic-dev-v0.4.0` exact tag 为准。A/B 有界验证与独立复核完成，保持 15 个 Skill；Lotus PKI 项目仓已声明采用 v0.4.0，真实应用观察仍由 Consumer 负责，不将其作为 Provider 发布前置。
+8. **增量构建、环境复用与最小必要验证**：基于 Issue #203 启动独立演进，范围与验收见[演进计划](post-v0.1.0-consumer-feedback-evolution-plan.md)；独立复核及隔离安装升级验证已通过，发行目标为 `agentic-dev-v0.4.1`；最终集成、CI 与发布事实以实际 Git / GitHub 为准。发布后本事项 Provider 范围收口，真实 Consumer 应用观察另行授权。
 
 该顺序不是永久 Roadmap。每个演进事项收口后必须基于届时最新 Repository / Consumer Evidence 重新判断后续事项，允许调整、拆分或删除，不为了“一次规划完整”同时展开多个事项的详细分析和设计。
 
@@ -164,6 +171,7 @@ S3 — Minimal Validation / Final Fresh Independent Review 已在 exact candidat
 - 演进事项 5 已完成 Evidence：GitHub Issue #188、implementation candidate `e21f207ebdcfa7bccccbf02079e28eff1f986db4` 与 `agentic-dev-v0.2.1` release binding；
 - 演进事项 6 长期语义：`../architecture/skill-architecture.md`、相关 canonical Skills 与 `../guides/design-knowledge.md`；Issue #189 / PR #190 仅作历史过程 Evidence，发布身份由 `agentic-dev-v0.3.0` exact tag 持有；
 - 演进事项 7 的长期语义由实际 Skill / Architecture / Guide owner 承担；[历史演进计划](knowledge-health-and-architecture-evolution-plan.md) 已退出活动职责；Issue #191 / PR #201 保存过程 Evidence。
+- 演进事项 8 的过程 Evidence：Issue #203；长期语义由相关 canonical Skills 与按需 Guide 持有。
 - 稳定历史里程碑：`project-evolution.md`；
 - 历史研究与旧模型 Evidence：`../research/**`；
 - bounded change 的精确 commit / Review / Actions Evidence：Git / GitHub 对应对象。
