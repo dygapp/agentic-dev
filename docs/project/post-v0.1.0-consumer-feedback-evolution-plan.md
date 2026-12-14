@@ -203,4 +203,4 @@ Provider 文档层的结果由 [GitHub Actions 自动化验证 Guide](../guides/
 
 演进事项 6 的设计知识责任与关键取舍由当前 Git 版本化的 Architecture / Skills / Guide 承担，相关过程证据在 Issue #189 / PR #190；具体集成、发布身份仍以实际 Git / GitHub 为准。**本项的 Provider 契约验证不等于真实 Consumer adoption 或 Runtime PASS**。多轮 Docker 构建的磁盘占用与回收、不同宿主的运行差异，以及任何发布环境用途同样不属于已验证的 Provider 成果；后续新的稳定跨 Consumer 缺口仍须另行确认 owner、边界和验收。
 
-事项 7 的 Provider 范围已收口，正式发布事实以实际 Git tag 为准。Lotus PKI 项目仓 `AGENTS.md` 已声明采用 v0.4.0；真实应用观察继续由 Consumer 负责。事项 8（Issue #203）已发布 `agentic-dev-v0.4.1`，远端标签绑定 `bf67de014489be3300886dbd8b79d7bab4995c05`，Provider 范围收口。事项 9（Issue #205）按上述范围推进，目标 `agentic-dev-v0.4.2`；未完成独立复核和实际发行绑定前保持候选状态。Issue #202 不纳入本事项。
+事项 7 的 Provider 范围已收口，正式发布事实以实际 Git tag 为准。Lotus PKI 项目仓 `AGENTS.md` 已声明采用 v0.4.0；真实应用观察继续由 Consumer 负责。事项 8（Issue #203）已发布 `agentic-dev-v0.4.1`，远端标签绑定 `bf67de014489be3300886dbd8b79d7bab4995c05`，Provider 范围收口。事项 9（Issue #205）已完成 Provider 契约收敛、独立语义复核、17/17 deterministic contracts 与有界标准安装升级验证；正式发行身份以 `agentic-dev-v0.4.2` 的实际远端标签绑定和发行 CI 为准。真实 Consumer 行为改善尚未验证。Issue #202 不纳入本事项。

@@ -8,7 +8,7 @@ status: active
 
 ## 当前基线
 
-`agentic-dev-v0.4.1` 为正式稳定 baseline（远端 immutable tag 绑定 `bf67de014489be3300886dbd8b79d7bab4995c05`）；本轮发行目标为 `agentic-dev-v0.4.2`，正式身份仍以实际远端标签绑定为准。极简 Provider 产品模型保持不变：
+本仓内容对应 `agentic-dev-v0.4.2`；正式版本身份以实际远端 immutable tag 绑定为准，绑定前的稳定基线为 `agentic-dev-v0.4.1`（`bf67de014489be3300886dbd8b79d7bab4995c05`）。极简 Provider 产品模型保持不变：
 
 - `skills/**` 是唯一正式 Consumer-facing runtime product；
 - `docs/guides/**` 只为人和 AI 提供按需 Bootstrap、方法理解与下一步导航；
@@ -17,7 +17,7 @@ status: active
 - Provider 自身只保留少量直接 governance，普通修改使用与声明匹配的最小 deterministic validation 与必要 Review，不恢复批量模型 grader、custom Release Builder 或多级 Gate；
 - 历史复杂机制解决过的 bounded context、Consumer ownership、Evidence integrity、Fresh Context、human escalation 等长期语义已经进入 Skills、Guides、Provider governance 或 Consumer-local Authority。
 
-当前允许的完成声明是：**Provider 极简切换保持完成；`agentic-dev-v0.4.1` 已正式发布；v0.4.2 按 Issue #205 推进实际变更驱动的一致性收敛，尚不构成正式发行声明**。这不表示任意真实 Consumer 已自动完成升级或业务回归，也不授予后续版本的 merge、release 或 deploy 权限。
+当前允许的完成声明是：**Provider 极简切换保持完成；Issue #205 的 Provider 契约及有界验证已收口，正式发行状态以 v0.4.2 的实际远端标签绑定及发行 CI 为准**。这不表示任意真实 Consumer 已自动完成升级或业务回归，也不授予后续版本的 merge、release 或 deploy 权限。
 
 稳定演进里程碑与历史原因由 `docs/project/project-evolution.md` 持有；精确 branch / Issue / PR / Actions / commit 状态始终从 GitHub 与当前 checkout 重新读取。
 
@@ -81,6 +81,12 @@ Issue #203 的长期语义进入三个既有 canonical Skills 与按需 Guide；
 
 独立复核对象 `866faea7e8b6d2f8f5ebc57a3431b4ab469ea541`：Blocking=0、Medium=0、Low=0；17/17 deterministic repository contracts PASS。标准 `skills@1.7.0` 隔离升级 smoke 从远端 v0.4.0 exact tag 到该候选，15 项 Skill 与 lock 清单一致，只有 `slice-work`、`execute-unit`、`converge` 内容变化，Consumer-owned AGENTS、设计、政策、代码及本地 Skill 哈希不变。该证据不证明实际 Consumer 提速、原生 Skill 发现或真实 adoption。正式标签已绑定 `bf67de014489be3300886dbd8b79d7bab4995c05`。
 
+### v0.4.2 — 基于实际变更的长期知识与实现一致性收敛
+
+Issue #205 的长期执行责任由 `converge`、`review-change` 与按需知识健康 Guide 持有；依据最终实际差异发现受影响的知识、消费者和长期验证入口，双向核对并限定完成声明。不新增 Skill、固定阶段或例行全库评审。
+
+独立复核对象 `af34c311f2187b981b42c787380832ed22233b11`：Blocking=0、Medium=0、Low=0；17/17 deterministic repository contracts PASS。标准 `skills@1.7.0` 隔离升级 smoke 从远端 v0.4.1 exact tag 到该候选，15 项 Skill 与 lock 清单一致，只有 `converge`、`review-change` 内容变化，安装内容与候选一致，Consumer-owned AGENTS、设计、政策、代码及本地 Skill 哈希不变。仅证明有界语义契约及分发边界，不证明真实 Consumer 行为改善或原生 Skill 发现；正式版本身份由实际远端标签绑定决定。
+
 ## 已完成阶段与当前收敛
 
 Gate P1 — 标准 Skills Distribution 可行性验证已在 exact SHA `f5b1d90e8d3e642045f5ae57b6afb207f6cdbae3` 完成 Fresh Independent Review（`Blocking=0`、`Medium=0`）。Evidence：
@@ -136,7 +142,7 @@ S3 — Minimal Validation / Final Fresh Independent Review 已在 exact candidat
 6. **长期设计知识的形成、归属与收敛**：源于 Issue #189 的 Consumer 反馈，采用现有 canonical Skills 与开放 Consumer-owned Current Authority，解决单 EU 长期设计形成、合法 owner 回流及 Design / Code / Contract / Tests 一致性；长期决定与必要取舍理由保存在 Git 版本化 Architecture / Skills，未新增 Design Skill、Registry 或独立 ADR。本项通过 `agentic-dev-v0.3.0` 分发 Provider 契约，不表示真实 Consumer adoption PASS。
 7. **长期知识健康治理与公共能力架构演进**：Issue #191 / PR #201 的 Provider 契约已集成，版本分发以 `agentic-dev-v0.4.0` exact tag 为准。A/B 有界验证与独立复核完成，保持 15 个 Skill；Lotus PKI 项目仓已声明采用 v0.4.0，真实应用观察仍由 Consumer 负责，不将其作为 Provider 发布前置。
 8. **增量构建、环境复用与最小必要验证**：Issue #203 已完成 Provider 收口并发布 `agentic-dev-v0.4.1`；真实 Consumer 应用观察另行授权。
-9. **基于实际变更的长期知识与实现一致性收敛**：Issue #205，按[演进计划](post-v0.1.0-consumer-feedback-evolution-plan.md)推进 `agentic-dev-v0.4.2`；以现有 `converge`、必要的 `review-change` 对齐及按需 Guide 补齐执行责任，不重复 Consumer 已有事实验证。Issue #202 后续独立评估。
+9. **基于实际变更的长期知识与实现一致性收敛**：Issue #205 的 Provider 契约及独立复核已收口，分发身份以 `agentic-dev-v0.4.2` exact tag 为准；不重复 Consumer 已有事实验证，不将真实 Consumer adoption 作为发布前置。Issue #202 后续独立评估。
 
 该顺序不是永久 Roadmap。每个演进事项收口后必须基于届时最新 Repository / Consumer Evidence 重新判断后续事项，允许调整、拆分或删除，不为了“一次规划完整”同时展开多个事项的详细分析和设计。
 
@@ -173,7 +179,7 @@ S3 — Minimal Validation / Final Fresh Independent Review 已在 exact candidat
 - 演进事项 6 长期语义：`../architecture/skill-architecture.md`、相关 canonical Skills 与 `../guides/design-knowledge.md`；Issue #189 / PR #190 仅作历史过程 Evidence，发布身份由 `agentic-dev-v0.3.0` exact tag 持有；
 - 演进事项 7 的长期语义由实际 Skill / Architecture / Guide owner 承担；[历史演进计划](knowledge-health-and-architecture-evolution-plan.md) 已退出活动职责；Issue #191 / PR #201 保存过程 Evidence。
 - 演进事项 8 的过程 Evidence：Issue #203；长期语义由相关 canonical Skills 与按需 Guide 持有。
-- 演进事项 9 的过程 Evidence：Issue #205；当前实施范围与验收由演进计划持有，长期执行语义由相关 canonical Skills 持有。
+- 演进事项 9 的过程 Evidence：Issue #205；本项范围与验收依据见演进计划，长期执行语义由相关 canonical Skills 持有。
 - 稳定历史里程碑：`project-evolution.md`；
 - 历史研究与旧模型 Evidence：`../research/**`；
 - bounded change 的精确 commit / Review / Actions Evidence：Git / GitHub 对应对象。

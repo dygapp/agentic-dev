@@ -328,3 +328,9 @@ Issue #191 / PR #201 将存量知识健康检查、同级细化失衡与公共�
 Issue #203 针对真实 Consumer 的重复构建、环境准备和验证开销，在既有 `slice-work`、`execute-unit`、`converge` 中明确基于实际影响的验证边界、增量构建、有效资源复用及最终组合验收，Docker Guide 补齐资源生命周期和实际耗时观察；保持局部直接执行路径，不新增 Skill、任务分级或强制流程。构建与环境复用不替代当前有效验证证据，具体实现及本地约束由 Consumer 持有。
 
 独立复核和标准安装升级验证已通过，15 个 Skill 中仅上述三个内容变化，Consumer 自有文件保全。发行身份以远端 `agentic-dev-v0.4.1` immutable tag 的实际绑定为准；真实 Consumer 效率收益须另行实测，不由 Provider 契约或安装验证推出。
+
+## 24. 基于实际变更的长期知识与实现一致性收敛
+
+Issue #205 的真实 Consumer 反馈表明，已有长期设计回流和验证责任仍可能遗漏最终差异影响的未修改知识、直接消费者及长期验证入口。采用既有 `converge`、`review-change` 和按需知识健康 Guide，明确从实际差异追踪责任、双向核对获准设计与实现、区分组件独立发行与项目集成声明；不新增 Skill、固定阶段、例行全库评审或无关重复验证。Consumer 仍拥有合法权威载体、维护程序、独立发行条件及授权。
+
+独立语义复核和标准安装升级验证已通过，15 个 Skill 中仅 `converge` 与 `review-change` 内容变化，Consumer 自有资产保全。发行身份由远端 `agentic-dev-v0.4.2` immutable tag 的实际绑定决定；未将静态契约、分发证据外推为真实 Consumer 行为改善。
