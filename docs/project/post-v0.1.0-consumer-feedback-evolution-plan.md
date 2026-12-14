@@ -157,6 +157,8 @@ Provider 文档层的结果由 [GitHub Actions 自动化验证 Guide](../guides/
 
 **实施范围**：在 `slice-work`、`execute-unit`、`converge` 中分别补齐影响边界与验证安排、增量执行与有效复用、剩余组合验证；在 Docker Guide 解释资源生命周期与耗时比较，并同步局部直接变更的按需导航。现有最小充分验证与证据复用原则保持有效。仅修改 Guide 无法覆盖不读取 Provider 文档的普通 Skill 执行，因此将通用责任补入现有 Skill；具体资源和实现仍由 Consumer 自主选择。仅修改真实语义 owner，不新增 Skill、任务分级、强制阶段、通用缓存协议或编排器。无需外部研究；当前契约与 Consumer-local 政策足以判断通用指导缺口。
 
+**发行规划**：负责人确认本事项按补丁版本演进，目标为 `agentic-dev-v0.4.1`。本次完善既有执行策略，不新增 Skill、职责、流程或不兼容的接入契约，因此不升级至 v0.5.0；Issue #202 不纳入本次发行。若独立复核发现实际不兼容变化，先返回范围与版本决策，不静默扩大发行内容。正式发布须在独立复核、获授权的集成及适用发行验证通过后进行；核对最终集成提交、CI 终态、标准 Skills 安装 / 升级（从 v0.4.0 到最终候选、15 项 inventory / lock、Consumer 自有文件保全）及远端 immutable tag 的实际绑定。安装升级验证不等于真实 Consumer 应用收益；Lotus PKI 升级和耗时观察另行授权，不作为本次 Provider 发行前置。
+
 **验收与推进**：先固定上述范围，再实施；核对局部变更不触发无关全量工作、接口或质量契约变化及不明影响触发必要回归、缓存及配置失效不被误复用、测试状态隔离与真实初始化/迁移/发行义务保持、Unit 自身完成义务不被推迟、必要组合验证可集中且不漏验。执行现有 deterministic repository contracts 与聚焦契约检查，固定候选后按现行治理进行 Fresh / Independent Review，再决定集成。未取得原始耗时测量，不把文本契约检查外推为实际效率收益或 Consumer adoption PASS。
 
 ## 5. 默认顺序
@@ -192,4 +194,4 @@ Provider 文档层的结果由 [GitHub Actions 自动化验证 Guide](../guides/
 
 演进事项 6 的设计知识责任与关键取舍由当前 Git 版本化的 Architecture / Skills / Guide 承担，相关过程证据在 Issue #189 / PR #190；具体集成、发布身份仍以实际 Git / GitHub 为准。**本项的 Provider 契约验证不等于真实 Consumer adoption 或 Runtime PASS**。多轮 Docker 构建的磁盘占用与回收、不同宿主的运行差异，以及任何发布环境用途同样不属于已验证的 Provider 成果；后续新的稳定跨 Consumer 缺口仍须另行确认 owner、边界和验收。
 
-事项 7 的 Provider 范围已收口，正式发布事实以实际 Git tag 为准。Lotus PKI 项目仓 `AGENTS.md` 已声明采用 v0.4.0；真实应用观察继续由 Consumer 负责。基于新反馈启动事项 8（Issue #203），按上述范围实施并完成聚焦验证及独立复核；在集成前保持候选状态。Issue #202 的其他设计收敛反馈不纳入本事项。
+事项 7 的 Provider 范围已收口，正式发布事实以实际 Git tag 为准。Lotus PKI 项目仓 `AGENTS.md` 已声明采用 v0.4.0；真实应用观察继续由 Consumer 负责。事项 8（Issue #203）已形成实施候选，发行目标为 `agentic-dev-v0.4.1`；下一责任为在单独 Fresh Context 执行独立复核，必要时按发现有界整改及补核，通过后按授权推进集成与发行验证。在集成和实际标签绑定前保持候选状态。Issue #202 的其他设计收敛反馈不纳入本事项。

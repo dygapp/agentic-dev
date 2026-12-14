@@ -129,7 +129,7 @@ S3 — Minimal Validation / Final Fresh Independent Review 已在 exact candidat
 5. **Git Commit 生命周期与集成历史收敛**：Issue #188 已完成；实现 candidate `e21f207ebdcfa7bccccbf02079e28eff1f986db4` 通过 14 / 14 contracts 与 Fresh / Independent Review，覆盖单仓、嵌套独立仓和 submodule，并作为 `agentic-dev-v0.2.1` 的唯一 runtime semantic delta 发布。
 6. **长期设计知识的形成、归属与收敛**：源于 Issue #189 的 Consumer 反馈，采用现有 canonical Skills 与开放 Consumer-owned Current Authority，解决单 EU 长期设计形成、合法 owner 回流及 Design / Code / Contract / Tests 一致性；长期决定与必要取舍理由保存在 Git 版本化 Architecture / Skills，未新增 Design Skill、Registry 或独立 ADR。本项通过 `agentic-dev-v0.3.0` 分发 Provider 契约，不表示真实 Consumer adoption PASS。
 7. **长期知识健康治理与公共能力架构演进**：Issue #191 / PR #201 的 Provider 契约已集成，版本分发以 `agentic-dev-v0.4.0` exact tag 为准。A/B 有界验证与独立复核完成，保持 15 个 Skill；Lotus PKI 项目仓已声明采用 v0.4.0，真实应用观察仍由 Consumer 负责，不将其作为 Provider 发布前置。
-8. **增量构建、环境复用与最小必要验证**：基于 Issue #203 启动独立演进，范围与验收见[演进计划](post-v0.1.0-consumer-feedback-evolution-plan.md)；当前为实施候选，尚未完成独立复核及集成。
+8. **增量构建、环境复用与最小必要验证**：基于 Issue #203 启动独立演进，范围与验收见[演进计划](post-v0.1.0-consumer-feedback-evolution-plan.md)；当前已形成实施候选，计划以 `agentic-dev-v0.4.1` 发行；下一责任为 Fresh / Independent Review，尚未完成独立复核、集成及发布。
 
 该顺序不是永久 Roadmap。每个演进事项收口后必须基于届时最新 Repository / Consumer Evidence 重新判断后续事项，允许调整、拆分或删除，不为了“一次规划完整”同时展开多个事项的详细分析和设计。
 
