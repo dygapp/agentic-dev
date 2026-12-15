@@ -169,6 +169,10 @@ Provider 文档层的结果由 [GitHub Actions 自动化验证 Guide](../guides/
 
 **发行与验收**：负责人确认目标为补丁版本 `agentic-dev-v0.4.2`，仅处理 #205，不重开事项 6～8，不合并 #202。直接采用已提交事实，不重复 Consumer 复现、基线模型实验、构建或环境准备；无需外部研究。检查修订后契约能明确处理实际影响发现、双向一致性、持续验证入口及组件/项目声明边界。重点挑战原证据之外的局部变更、单仓、非 Markdown 权威载体、不可访问下游、获准设计与实现冲突、证据复用等边界；优先语义复核，存在实质不确定性才追加有界验证。执行现有 deterministic contracts；冻结 exact candidate 后 Fresh / Independent Review，按授权完成集成、适用的标准安装升级及 CI、正式 tag 绑定验证。不得把静态契约或安装证据外推为真实 Consumer 行为改善。#202 另行评估，发行版本待其实际变化性质确定。
 
+### 演进事项 10 — 人工发起的存量项目综合评审
+
+Issue #206 在 `agentic-dev-v0.4.2` 基线上评估无待合并变更、无可信上次基线时的独立重建与存量检查。用同一脱敏项目对照原指南、增强指南和独立候选，覆盖五类前台问题、后台恢复、负对照、复查和普通任务退出。材料足以回答本轮准入问题，无需外部研究。[对照记录](../research/project-review-comparison.md)保留方法与限制，[准入决定](../architecture/skill-architecture.md#8-准入)和[按需入口](../guides/document-governance.md#人工发起项目综合评审)分别由架构和指南持有。未改变正式 Skills、安装、日常流程或项目自身整改权限。
+
 ## 5. 默认顺序
 
 ```text
@@ -181,6 +185,7 @@ Provider 文档层的结果由 [GitHub Actions 自动化验证 Guide](../guides/
 → 演进事项 7 — 长期知识健康治理与公共能力架构演进
 → 演进事项 8 — 增量构建、环境复用与最小必要验证
 → 演进事项 9 — 基于实际变更的长期知识与实现一致性收敛
+→ 演进事项 10 — 人工发起的存量项目综合评审
 ```
 
 顺序只表达当前规划：
@@ -204,3 +209,5 @@ Provider 文档层的结果由 [GitHub Actions 自动化验证 Guide](../guides/
 演进事项 6 的设计知识责任与关键取舍由当前 Git 版本化的 Architecture / Skills / Guide 承担，相关过程证据在 Issue #189 / PR #190；具体集成、发布身份仍以实际 Git / GitHub 为准。**本项的 Provider 契约验证不等于真实 Consumer adoption 或 Runtime PASS**。多轮 Docker 构建的磁盘占用与回收、不同宿主的运行差异，以及任何发布环境用途同样不属于已验证的 Provider 成果；后续新的稳定跨 Consumer 缺口仍须另行确认 owner、边界和验收。
 
 事项 7 的 Provider 范围已收口，正式发布事实以实际 Git tag 为准。Lotus PKI 项目仓 `AGENTS.md` 已声明采用 v0.4.0；真实应用观察继续由 Consumer 负责。事项 8（Issue #203）已发布 `agentic-dev-v0.4.1`，远端标签绑定 `bf67de014489be3300886dbd8b79d7bab4995c05`，Provider 范围收口。事项 9（Issue #205）已完成 Provider 契约收敛、独立语义复核、17/17 deterministic contracts 与有界标准安装升级验证；正式发行身份以 `agentic-dev-v0.4.2` 的实际远端标签绑定和发行 CI 为准。真实 Consumer 行为改善尚未验证。Issue #202 不纳入本事项。
+
+事项 10 已完成有界对照，采用按需指南增强方案。未评估实际替换交付或长期收益。后续事项另行判断。

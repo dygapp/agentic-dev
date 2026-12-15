@@ -56,7 +56,7 @@ Consumer 当前项目事实
 | GitHub Actions 本身是关键验证路径 | `github-actions-verification` |
 | 需要产品 / 业务 / 架构 / 工程责任人集中理解和确认 | `human-review` |
 | 显式评估或继续架构演进 | [长期设计知识](design-knowledge.md#7-公共能力与持续架构演进)；按实际问题返回需求、架构、设计或有界实施责任 |
-| 显式检查存量长期知识健康（包括没有拟集成 diff 的情况） | [`document-governance.md`](document-governance.md) 与 Consumer-local 维护约定；按发现选择实际责任 |
+| 人工发起存量项目综合评审、独立重建检查或整改复查，无需待合并变更 | [项目综合评审示例](document-governance.md#人工发起项目综合评审)与项目维护约定，按发现选择实际责任 |
 | 项目希望启用多 Agent / 多模型协作 | `activate-model-collaboration` |
 
 一个项目可以同时存在多个问题，但一次回答应指出当前最主要的 1 个下一责任，以及为什么它优先。
