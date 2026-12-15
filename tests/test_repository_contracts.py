@@ -13,7 +13,7 @@ OBLIGATIONS = ROOT / "tests" / "fixtures" / "legacy-consumer-obligations.json"
 AUTHORITY_EXTENSION = ROOT / "tests" / "fixtures" / "consumer-authority-extension.json"
 DESIGN_LIFECYCLE = ROOT / "tests" / "fixtures" / "durable-design-lifecycle.json"
 
-EXPECTED_SKILLS = {"activate-model-collaboration", "clarify-architecture", "clarify-intent", "converge", "establish-requirement-baseline", "execute-unit", "external-operation", "github-actions-verification", "human-review", "readiness-check", "review-change", "slice-work", "specify", "systematic-debug", "technical-plan"}
+EXPECTED_SKILLS = {"activate-model-collaboration", "clarify-architecture", "clarify-intent", "converge", "establish-requirement-baseline", "execute-unit", "external-operation", "github-actions-verification", "human-review", "readiness-check", "review-change", "review-project", "slice-work", "specify", "systematic-debug", "technical-plan"}
 RETIRED_PATHS = (
     "docs/methods",
     "docs/rules",
@@ -76,6 +76,9 @@ class RepositoryContractsTests(unittest.TestCase):
         for name in sorted(actual):
             text = (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
             self.assertEqual({"name", "description"}, frontmatter_keys(text), name)
+        inventory = (SKILLS / "README.md").read_text(encoding="utf-8")
+        listed = {line.split("`")[1] for line in inventory.splitlines() if line.startswith("- `")}
+        self.assertEqual(actual, listed)
 
     def test_skills_do_not_depend_on_provider_runtime_docs(self):
         forbidden = ("docs/methods/", "docs/rules/", "docs/architecture/", "project-capability-profile", "rule-discovery", "release-build")

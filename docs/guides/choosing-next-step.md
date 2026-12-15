@@ -51,12 +51,13 @@ Consumer 当前项目事实
 | 已有目标 Execution Unit，但不确定是否真的可执行 | `readiness-check` |
 | Execution Unit 已 Ready | `execute-unit` |
 | 出现 unexpected failure / defect | `systematic-debug` |
+| 独立复核待接受的具体改动或 PR | `review-change` |
 | 当前变更的实施基本完成，需要判断整体是否真的 Ready | `converge`；存在多个 Unit 时还须检查接缝 |
 | 当前责任需要安全修改 GitHub / 外部 API / review environment / shared state | `external-operation` |
 | GitHub Actions 本身是关键验证路径 | `github-actions-verification` |
 | 需要产品 / 业务 / 架构 / 工程责任人集中理解和确认 | `human-review` |
 | 显式评估或继续架构演进 | [长期设计知识](design-knowledge.md#7-公共能力与持续架构演进)；按实际问题返回需求、架构、设计或有界实施责任 |
-| 显式检查存量长期知识健康（包括没有拟集成 diff 的情况） | [`document-governance.md`](document-governance.md) 与 Consumer-local 维护约定；按发现选择实际责任 |
+| 人工发起存量项目综合评审、独立重建检查或整改复查，无需待合并变更 | `review-project`，可直接说“请全面评审当前项目” |
 | 项目希望启用多 Agent / 多模型协作 | `activate-model-collaboration` |
 
 一个项目可以同时存在多个问题，但一次回答应指出当前最主要的 1 个下一责任，以及为什么它优先。
