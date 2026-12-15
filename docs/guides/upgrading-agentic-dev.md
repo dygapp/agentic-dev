@@ -20,7 +20,7 @@ Existing Consumer 已拥有：
 
 先恢复当前 adopted ref，再明确选择目标 immutable tag。不要把无版本 `latest` 或 generic update 当作 agentic-dev 的隐式升级协议。
 
-`agentic-dev-v0.4.2` 为本轮稳定版本目标，以实际远端 immutable tag 为准，绑定前继续使用 v0.4.1。相对 v0.4.1，仅 `converge` 与 `review-change` 完善基于最终实际变更的长期知识、实现、消费者、长期验证入口及完成声明的一致性收敛。标准 `skills@1.7.0` 隔离升级 smoke 验证 15 项 Skill、lock、两个预期内容变化及五类 Consumer 自有资产保全，不证明真实 Consumer 行为改善。
+`agentic-dev-v0.4.2` 是已发布基线，包含 15 个 Skill。相对 v0.4.1，仅 `converge` 与 `review-change` 完善基于最终实际变更的长期知识、实现、消费者、长期验证入口及完成声明的一致性收敛。标准 `skills@1.7.0` 隔离升级 smoke 验证 15 项 Skill、lock、两个预期内容变化及五类 Consumer 自有资产保全，不证明真实 Consumer 行为改善。
 
 `agentic-dev-v0.4.1` 是上一发行基线。相对 v0.4.0，仅 `slice-work`、`execute-unit`、`converge` 三个既有 Skill 完善增量构建、有效资源复用和最小必要验证；15 项 inventory 与安装边界不变。标准 `skills@1.7.0` 发布前隔离升级 smoke 验证 15 项 Skill、lock、三个预期内容变化及五类 Consumer 自有资产保全；不证明真实 Consumer 提速或业务回归。
 
@@ -32,7 +32,9 @@ Existing Consumer 已拥有：
 
 `v0.2.0 → v0.2.1` 的历史有界升级 smoke 已验证 15 个 Skill、两个变化的 Skill contract，以及 Consumer-owned 文件保持不变；该历史证据不能代替本版的升级验证。
 
-正式版本选择应使用已核验的目标 exact immutable tag（`agentic-dev-v0.4.2` 绑定前为 `agentic-dev-v0.4.1`），不使用无版本 `latest` 或 generic `update`。实际 Consumer 只需针对其依赖的变化 Skill 和当前流程执行相称的验证。
+当前源码在 v0.4.2 之上新增 `review-project`。升级到包含它的正式标签时，若使用显式安装清单，需将其加入清单。核对新增项、既有内容哈希和项目自有文件后，可用“请全面评审当前项目”验证入口。
+
+正式版本选择应使用已核验的目标 exact immutable tag，不使用无版本 `latest` 或 generic `update`。实际 Consumer 只需针对其依赖的变化 Skill 和当前流程执行相称的验证。
 
 ## 2. 比较真正会改变 Consumer 的内容
 

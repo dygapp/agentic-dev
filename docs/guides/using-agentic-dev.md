@@ -241,6 +241,8 @@ Review Draft、流程图、HTML、DOCX 默认都是投影，不是新的事实 o
 
 `human-review` 与 `review-change` 责任不同：前者帮助责任人理解和确认项目语义，后者独立检查 Repository change 是否符合当前 Authority、scope、constraints 与 Evidence。
 
+已有项目即使没有待合并变更，也可以直接说“请全面评审当前项目”。安装的 `review-project` 会从项目本地恢复范围和证据，默认只读。
+
 ## 9. Consumer-local constraints
 
 见 [consumer-local-constraints.md](consumer-local-constraints.md)。

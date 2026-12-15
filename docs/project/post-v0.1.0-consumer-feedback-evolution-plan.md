@@ -171,7 +171,7 @@ Provider 文档层的结果由 [GitHub Actions 自动化验证 Guide](../guides/
 
 ### 演进事项 10 — 人工发起的存量项目综合评审
 
-Issue #206 在 `agentic-dev-v0.4.2` 基线上评估无待合并变更、无可信上次基线时的独立重建与存量检查。用同一脱敏项目对照原指南、增强指南和独立候选，覆盖五类前台问题、后台恢复、负对照、复查和普通任务退出。材料足以回答本轮准入问题，无需外部研究。[对照记录](../research/project-review-comparison.md)保留方法与限制，[准入决定](../architecture/skill-architecture.md#8-准入)和[按需入口](../guides/document-governance.md#人工发起项目综合评审)分别由架构和指南持有。未改变正式 Skills、安装、日常流程或项目自身整改权限。
+Issue #206 在 `agentic-dev-v0.4.2` 基线上评估无待合并变更、无可信上次基线时的独立重建与存量检查。用同一脱敏项目对照原指南、增强指南和独立候选，覆盖五类前台问题、后台恢复、负对照、复查和普通任务退出。首轮比较已提供方法材料，未覆盖用户启动成本。按负责人反馈补充短请求验证，要求只依赖已安装能力和项目自身事实，无需外部研究。[对照记录](../research/project-review-comparison.md)保留方法与限制，[准入决定](../architecture/skill-architecture.md#8-准入)和[按需入口](../guides/document-governance.md#人工发起项目综合评审)分别由架构和指南持有。新增 `review-project`，其余 15 个 Skill、普通开发流程和项目自身整改权限不变。
 
 ## 5. 默认顺序
 
@@ -210,4 +210,4 @@ Issue #206 在 `agentic-dev-v0.4.2` 基线上评估无待合并变更、无可�
 
 事项 7 的 Provider 范围已收口，正式发布事实以实际 Git tag 为准。Lotus PKI 项目仓 `AGENTS.md` 已声明采用 v0.4.0；真实应用观察继续由 Consumer 负责。事项 8（Issue #203）已发布 `agentic-dev-v0.4.1`，远端标签绑定 `bf67de014489be3300886dbd8b79d7bab4995c05`，Provider 范围收口。事项 9（Issue #205）已完成 Provider 契约收敛、独立语义复核、17/17 deterministic contracts 与有界标准安装升级验证；正式发行身份以 `agentic-dev-v0.4.2` 的实际远端标签绑定和发行 CI 为准。真实 Consumer 行为改善尚未验证。Issue #202 不纳入本事项。
 
-事项 10 已完成有界对照，采用按需指南增强方案。未评估实际替换交付或长期收益。后续事项另行判断。
+事项 10 已完成有界对照，采用独立 `review-project`，指南只保留导航。未评估实际替换交付或长期收益。后续事项另行判断。

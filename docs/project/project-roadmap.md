@@ -8,7 +8,7 @@ status: active
 
 ## 当前基线
 
-正式基线 `agentic-dev-v0.4.2` 的远端标签已绑定 `bd22fb52dfb7b334113266c43f60662c8570d62c`。本轮 Issue #206 仅调整按需指南及相关设计和验证材料。极简 Provider 产品模型保持不变：
+正式基线 `agentic-dev-v0.4.2` 的远端标签已绑定 `bd22fb52dfb7b334113266c43f60662c8570d62c`。本轮 Issue #206 在该版本之上新增 `review-project`。极简 Provider 产品模型保持不变：
 
 - `skills/**` 是唯一正式 Consumer-facing runtime product；
 - `docs/guides/**` 只为人和 AI 提供按需 Bootstrap、方法理解与下一步导航；
@@ -17,7 +17,7 @@ status: active
 - Provider 自身只保留少量直接 governance，普通修改使用与声明匹配的最小 deterministic validation 与必要 Review，不恢复批量模型 grader、custom Release Builder 或多级 Gate；
 - 历史复杂机制解决过的 bounded context、Consumer ownership、Evidence integrity、Fresh Context、human escalation 等长期语义已经进入 Skills、Guides、Provider governance 或 Consumer-local Authority。
 
-**Issue #206 已完成存量评审有界对照，保留 15 个正式 Skill。** 本轮未发布新版本。这不表示任意真实 Consumer 已自动完成升级或业务回归，也不授予后续版本的 merge、release 或 deploy 权限。
+**Issue #206 将人工发起的项目综合评审纳入正式 Skills，当前源码共 16 项。** 本轮未发布新版本。这不表示任意真实 Consumer 已自动完成升级或业务回归，也不授予后续版本的 merge、release 或 deploy 权限。
 
 稳定演进里程碑与历史原因由 `docs/project/project-evolution.md` 持有；精确 branch / Issue / PR / Actions / commit 状态始终从 GitHub 与当前 checkout 重新读取。
 
@@ -143,7 +143,7 @@ S3 — Minimal Validation / Final Fresh Independent Review 已在 exact candidat
 7. **长期知识健康治理与公共能力架构演进**：Issue #191 / PR #201 的 Provider 契约已集成，版本分发以 `agentic-dev-v0.4.0` exact tag 为准。A/B 有界验证与独立复核完成，保持 15 个 Skill；Lotus PKI 项目仓已声明采用 v0.4.0，真实应用观察仍由 Consumer 负责，不将其作为 Provider 发布前置。
 8. **增量构建、环境复用与最小必要验证**：Issue #203 已完成 Provider 收口并发布 `agentic-dev-v0.4.1`；真实 Consumer 应用观察另行授权。
 9. **基于实际变更的长期知识与实现一致性收敛**：Issue #205 的 Provider 契约及独立复核已收口，分发身份以 `agentic-dev-v0.4.2` exact tag 为准；不重复 Consumer 已有事实验证，不将真实 Consumer adoption 作为发布前置。Issue #202 后续独立评估。
-10. **人工发起的存量项目综合评审**：Issue #206 的[三组对照](../research/project-review-comparison.md)支持增强[按需指南](../guides/document-governance.md#人工发起项目综合评审)，暂不新增 `review-project`。未验证实际重建、跨项目泛化或真实项目长期收益。
+10. **人工发起的存量项目综合评审**：Issue #206 的[三组对照和短请求验证](../research/project-review-comparison.md)区分了评审表现和人工启动成本。由 [`review-project`](../../skills/review-project/SKILL.md) 承担执行，[指南](../guides/document-governance.md#人工发起项目综合评审)仅作导航。未验证实际重建、跨项目泛化或真实项目长期收益。
 
 该顺序不是永久 Roadmap。每个演进事项收口后必须基于届时最新 Repository / Consumer Evidence 重新判断后续事项，允许调整、拆分或删除，不为了“一次规划完整”同时展开多个事项的详细分析和设计。
 
